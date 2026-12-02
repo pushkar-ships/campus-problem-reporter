@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Problem Reporting System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">CampusFix Portal</div>
+    <nav class="nav-right">
+      <a href="#report-section">Report Issue</a>
+      <a href="#status-section">Track Reports</a>
+      <button type="button" id="darkToggle" class="theme-btn" aria-label="Toggle Theme">
+        <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg id="sunIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+          <circle cx="12" cy="12" r="5"/>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="report-section" class="card">
+      <h1>Report a Campus Infrastructure Issue</h1>
+      <p class="subtitle">Report damaged facilities, Wi-Fi issues, or maintenance problems on campus.</p>
+
+      <form id="issueForm">
+        <div class="form-group">
+          <label for="studentName">Student Name *</label>
+          <input type="text" id="studentName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="regNo">Registration Number *</label>
+          <input type="text" id="regNo" placeholder="e.g., 12626129" required>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Issue Category *</label>
+          <select id="category" required>
+            <option value="">-- Select Category --</option>
+            <option value="Electrical / Lights">Electrical / Lights</option>
+            <option value="Wi-Fi / Network">Wi-Fi / Network</option>
+            <option value="Water / Plumbing">Water / Plumbing</option>
+            <option value="Furniture / Classroom">Furniture / Classroom</option>
+            <option value="Cleanliness">Cleanliness</option>
+            <option value="Others">Others</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Block / Exact Location *</label>
+          <input type="text" id="location" placeholder="e.g., Block 34, 2nd Floor, Room 204" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Problem Description *</label>
+          <textarea id="description" rows="3" placeholder="Briefly describe the issue..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="photoInput">Upload Photo Evidence (Optional)</label>
+          <input type="file" id="photoInput" accept="image/*">
+          <img id="photoPreview" class="preview-img" alt="Selected issue preview">
+        </div>
+
+        <button type="submit" class="btn-primary">Submit Report</button>
+      </form>
+    </section>
+
+    <section id="status-section" class="card">
+      <div class="status-header">
+        <div>
+          <h2>Track Reports</h2>
+          <p class="subtitle" style="margin-bottom: 0;">Monitor the status of submitted complaints.</p>
+        </div>
+        <select id="filterStatus">
+          <option value="All">All Issues</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span id="totalCount" class="stat-num">0</span>
+          <span class="stat-label">Total Reports</span>
+        </div>
+        <div class="stat-box">
+          <span id="pendingCount" class="stat-num">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat-box">
+          <span id="resolvedCount" class="stat-num">0</span>
+          <span class="stat-label">Resolved</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="searchInput">Search Reports</label>
+        <input type="text" id="searchInput" placeholder="Search issue...">
+      </div>
+
+      <div id="issuesList" class="issues-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>CSE326 Internet Programming Project | Pushkar Rathore (12626129)</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
